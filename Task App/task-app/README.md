@@ -1,73 +1,99 @@
-# React + TypeScript + Vite
+# Task App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Task App is a React single-page application for organizing tasks into lists. Users can sign up or log in with Auth0, open a task list, add new tasks, edit existing tasks, mark tasks complete, and create, update, or delete entire task lists.
 
-Currently, two official plugins are available:
+Task data is stored in the browser with localStorage, so the app works without a backend API. It also ships with a few default task lists to make the interface usable on first launch.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What This App Does
 
-## React Compiler
+- Authenticates users with Auth0
+- Shows a dashboard of task lists after login
+- Lets users create new task lists with optional starter tasks
+- Lets users edit task list names and descriptions
+- Lets users add, edit, and delete individual tasks
+- Lets users mark tasks as complete by removing them from the list
+- Persists task lists in localStorage between browser sessions
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Built With
 
-## Expanding the ESLint configuration
+- React 19
+- TypeScript
+- Vite
+- React Router DOM
+- Auth0 React SDK
+- React Bootstrap and Bootstrap 5
+- ESLint
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Project Setup
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Prerequisites
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Node.js 18 or newer
+- npm
+- An Auth0 application configured for a single-page app
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. Install dependencies
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Create the environment file
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Create a `.env.local` file in the project root with these variables:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```env
+VITE_AUTH0_DOMAIN=your-auth0-domain
+VITE_AUTH0_CLIENT_ID=your-auth0-client-id
+VITE_AUTH0_CALLBACK_URL=http://localhost:5173
 ```
+
+### 3. Configure Auth0
+
+In your Auth0 application settings, make sure these URLs are allowed:
+
+- Allowed Callback URLs: `http://localhost:5173`
+- Allowed Logout URLs: `http://localhost:5173`
+- Allowed Web Origins: `http://localhost:5173`
+
+If you run the app on a different port or deploy it, update both your Auth0 settings and `.env.local` to match that URL.
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL shown by Vite, usually `http://localhost:5173`.
+
+## Available Scripts
+
+```bash
+npm run dev
+```
+
+Starts the Vite development server.
+
+```bash
+npm run build
+```
+
+Builds the app for production.
+
+```bash
+npm run preview
+```
+
+Serves the production build locally for testing.
+
+```bash
+npm run lint
+```
+
+Runs ESLint across the project.
+
+## Notes
+
+- This app currently stores task data in localStorage, not a database.
+- Signing in controls access to the task-list experience, but task data is still browser-local.
+- Clearing browser storage will remove saved task lists and tasks.

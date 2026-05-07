@@ -40,6 +40,7 @@ const HomePage: React.FC = () => {
       <Col>
         <h1>Welcome to Task App!</h1>
         <p>Manage your tasks efficiently and stay organized.</p>
+        <p>Start using Task App today!</p>
         <img src="../src/assets/task-list-list.png" alt="Task List" className="hero-image" />  
         <div className="home-buttons">
           {!isAuthenticated && (
